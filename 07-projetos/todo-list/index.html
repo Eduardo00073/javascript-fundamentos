@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo List App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>✅ Todo App</h1>
+      <p class="date" id="dateDisplay"></p>
+    </header>
+    <div class="add-task">
+      <input type="text" id="taskInput" placeholder="Nova tarefa... (Enter para adicionar)" maxlength="100">
+      <button id="addBtn" onclick="addTask()">+</button>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">Todas</button>
+      <button class="filter-btn" data-filter="active" onclick="setFilter('active')">Ativas</button>
+      <button class="filter-btn" data-filter="done" onclick="setFilter('done')">Concluídas</button>
+    </div>
+    <ul class="task-list" id="taskList"></ul>
+    <div class="footer">
+      <span id="countInfo"></span>
+      <button class="clear-btn" onclick="clearDone()">Limpar Concluídas</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dark Mode com localStorage</title>
+  <style>
+    :root[data-theme="light"]{--bg:#f8fafc;--card:#ffffff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;--primary:#6366f1;--toggle-bg:#e2e8f0;--icon-pos:2px;--shadow:0 2px 10px rgba(0,0,0,.08)}
+    :root[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--muted:#94a3b8;--border:#334155;--primary:#818cf8;--toggle-bg:#6366f1;--icon-pos:28px;--shadow:0 2px 10px rgba(0,0,0,.4)}
+    *{box-sizing:border-box;margin:0;padding:0;transition:background .3s,color .3s,border-color .3s}
+    body{font-family:'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:2rem}
+    nav{display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:0 auto 3rem;padding:1rem 1.5rem;background:var(--card);border-radius:12px;border:1px solid var(--border);box-shadow:var(--shadow)}
+    nav h1{font-size:1.2rem;color:var(--primary)}
+    .toggle{display:flex;align-items:center;gap:.75rem;cursor:pointer;user-select:none}
+    .toggle-track{width:56px;height:28px;background:var(--toggle-bg);border-radius:14px;position:relative;transition:.3s}
+    .toggle-thumb{position:absolute;top:2px;left:var(--icon-pos);width:24px;height:24px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:left .3s}
+    .toggle-label{font-size:.9rem;font-weight:600;color:var(--muted)}
+    .container{max-width:900px;margin:0 auto}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:2rem}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;box-shadow:var(--shadow)}
+    .card-icon{font-size:2.5rem;margin-bottom:.75rem}
+    .card h3{font-size:1rem;margin-bottom:.5rem;color:var(--text)}
+    .card p{font-size:.875rem;color:var(--muted);line-height:1.6}
+    .code-block{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;box-shadow:var(--shadow)}
+    .code-block h2{margin-bottom:1rem;font-size:1rem}
+    pre{background:var(--bg);padding:1rem;border-radius:8px;font-size:.8rem;overflow-x:auto;line-height:1.6;color:var(--text);border:1px solid var(--border)}
+    @media(max-width:600px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>⚡ DarkMode Demo</h1>
+    <div class="toggle" onclick="toggleTheme()" role="button" aria-label="Alternar tema">
+      <div class="toggle-track"><div class="toggle-thumb" id="icon">☀️</div></div>
+      <span class="toggle-label" id="themeLabel">Modo Claro</span>
+    </div>
+  </nav>
+  <div class="container">
+    <div class="grid">
+      <div class="card"><div class="card-icon">🌓</div><h3>Tema Persistente</h3><p>A preferência é salva no localStorage e aplicada automaticamente na próxima visita.</p></div>
+      <div class="card"><div class="card-icon">⚡</div><h3>CSS Variables</h3><p>A troca de tema usa apenas variáveis CSS no atributo data-theme, sem sobrescrever estilos.</p></div>
+      <div class="card"><div class="card-icon">♿</div><h3>Acessível</h3><p>Detecta automaticamente a preferência do sistema com prefers-color-scheme via JavaScript.</p></div>
+    </div>
+    <div class="code-block">
+      <h2>📋 Código Principal</h2>
+      <pre>// Ler preferência salva ou do sistema
+const salvo = localStorage.getItem('theme');
+const prefereDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+const tema = salvo || (prefereDark ? 'dark' : 'light');
+
+// Aplicar tema ao HTML
+document.documentElement.setAttribute('data-theme', tema);
+
+function toggleTheme() {
+  const atual = document.documentElement.getAttribute('data-theme');
+  const novo = atual === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', novo);
+  localStorage.setItem('theme', novo); // persistir!
+}</pre>
+    </div>
+  </div>
+  <script>
+    // Inicializar tema
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const initial = saved || (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', initial);
+    updateUI(initial);
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      updateUI(next);
+    }
+
+    function updateUI(theme) {
+      const isDark = theme === 'dark';
+      document.getElementById('icon').textContent = isDark ? '🌙' : '☀️';
+      document.getElementById('themeLabel').textContent = isDark ? 'Modo Escuro' : 'Modo Claro';
+    }
+  </script>
+</body>
+</html>

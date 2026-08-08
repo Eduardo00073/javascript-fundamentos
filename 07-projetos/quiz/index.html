@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz JavaScript</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <div id="start-screen" class="screen">
+      <div class="quiz-icon">🧠</div>
+      <h1>Quiz de JavaScript</h1>
+      <p>Teste seus conhecimentos em JavaScript com 10 perguntas progressivas!</p>
+      <div class="info-chips">
+        <span>⏱ 30s por pergunta</span>
+        <span>📊 10 perguntas</span>
+        <span>🏆 Pontuação ao final</span>
+      </div>
+      <button class="btn-start" onclick="startQuiz()">Começar Quiz →</button>
+    </div>
+    <div id="quiz-screen" class="screen hidden">
+      <div class="quiz-header">
+        <div class="progress-info">
+          <span id="questionNum">1/10</span>
+          <div class="timer" id="timer">30</div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+      </div>
+      <div class="question-card">
+        <p id="questionText" class="question"></p>
+        <div id="options" class="options"></div>
+      </div>
+    </div>
+    <div id="result-screen" class="screen hidden">
+      <div class="result-icon" id="resultIcon">🏆</div>
+      <h2 id="resultTitle"></h2>
+      <div class="score-display">
+        <span id="scoreNum">0</span><span>/10</span>
+      </div>
+      <p id="resultMsg"></p>
+      <button class="btn-start" onclick="restartQuiz()">Jogar Novamente</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

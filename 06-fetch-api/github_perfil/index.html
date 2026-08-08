@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscador de Perfis GitHub</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',sans-serif;background:#0d1117;color:#c9d1d9;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:2rem}
+    h1{color:#58a6ff;margin-bottom:.25rem;font-size:1.8rem}
+    p.sub{color:#8b949e;margin-bottom:2rem}
+    .search{display:flex;gap:.5rem;width:100%;max-width:500px;margin-bottom:2rem}
+    .search input{flex:1;padding:.75rem 1rem;background:#161b22;border:1px solid #30363d;border-radius:8px;color:#c9d1d9;font-size:1rem;outline:none;transition:.2s}
+    .search input:focus{border-color:#58a6ff;box-shadow:0 0 0 3px rgba(88,166,255,.1)}
+    .search button{padding:.75rem 1.5rem;background:#238636;border:none;border-radius:8px;color:white;font-weight:600;cursor:pointer;transition:.2s}
+    .search button:hover{background:#2ea043}
+    .card{background:#161b22;border:1px solid #30363d;border-radius:12px;width:100%;max-width:500px;overflow:hidden;animation:slideIn .3s ease}
+    @keyframes slideIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .card-header{display:flex;align-items:center;gap:1rem;padding:1.5rem;border-bottom:1px solid #21262d}
+    .avatar{width:72px;height:72px;border-radius:50%;border:2px solid #30363d}
+    .user-info h2{font-size:1.2rem;color:#c9d1d9}
+    .user-info .login{color:#58a6ff;font-size:.9rem}
+    .bio{padding:1rem 1.5rem;color:#8b949e;font-size:.9rem;line-height:1.5;border-bottom:1px solid #21262d;min-height:56px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);padding:1rem 1.5rem;border-bottom:1px solid #21262d}
+    .stat{text-align:center}
+    .stat strong{display:block;font-size:1.2rem;color:#c9d1d9}
+    .stat span{font-size:.7rem;color:#8b949e;text-transform:uppercase;letter-spacing:.03em}
+    .links{padding:1rem 1.5rem;display:flex;flex-direction:column;gap:.5rem}
+    .link-item{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:#8b949e}
+    .actions{padding:1rem 1.5rem;display:flex;gap:.75rem}
+    .btn-gh{flex:1;padding:.65rem;border-radius:6px;font-size:.9rem;font-weight:600;cursor:pointer;text-align:center;text-decoration:none;display:block}
+    .btn-primary{background:#21262d;border:1px solid #30363d;color:#c9d1d9}
+    .btn-primary:hover{background:#30363d}
+    .error{color:#f85149;background:#161b22;border:1px solid #da3633;border-radius:8px;padding:1rem 1.5rem;width:100%;max-width:500px;display:none}
+    .loading{color:#8b949e;display:none}
+  </style>
+</head>
+<body>
+  <h1>🐙 GitHub Finder</h1>
+  <p class="sub">Busque qualquer perfil público do GitHub</p>
+  <div class="search">
+    <input type="text" id="searchInput" placeholder="Ex: Eduardo00073" value="Eduardo00073">
+    <button onclick="buscarPerfil()">Buscar</button>
+  </div>
+  <p class="loading" id="loading">⏳ Carregando...</p>
+  <div class="error" id="error">❌ <span id="errorMsg"></span></div>
+  <div class="card" id="card" style="display:none">
+    <div class="card-header">
+      <img class="avatar" id="avatar" src="" alt="Avatar">
+      <div class="user-info">
+        <h2 id="name"></h2>
+        <div class="login" id="login"></div>
+      </div>
+    </div>
+    <div class="bio" id="bio"></div>
+    <div class="stats">
+      <div class="stat"><strong id="repos">0</strong><span>Repos</span></div>
+      <div class="stat"><strong id="followers">0</strong><span>Seguidores</span></div>
+      <div class="stat"><strong id="following">0</strong><span>Seguindo</span></div>
+      <div class="stat"><strong id="gists">0</strong><span>Gists</span></div>
+    </div>
+    <div class="links" id="links"></div>
+    <div class="actions">
+      <a class="btn-gh btn-primary" id="profileLink" href="#" target="_blank">Ver Perfil Completo →</a>
+    </div>
+  </div>
+  <script>
+    document.getElementById('searchInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') buscarPerfil();
+    });
+
+    async function buscarPerfil() {
+      const username = document.getElementById('searchInput').value.trim();
+      if (!username) return;
+      
+      const loading = document.getElementById('loading');
+      const errorEl = document.getElementById('error');
+      const card = document.getElementById('card');
+      
+      loading.style.display = 'block';
+      errorEl.style.display = 'none';
+      card.style.display = 'none';
+
+      try {
+        const res = await fetch(`https://api.github.com/users/${username}`);
+        if (!res.ok) throw new Error(res.status === 404 ? 'Usuário não encontrado' : 'Erro na API do GitHub');
+        const data = await res.json();
+        
+        document.getElementById('avatar').src = data.avatar_url;
+        document.getElementById('name').textContent = data.name || data.login;
+        document.getElementById('login').textContent = '@' + data.login;
+        document.getElementById('bio').textContent = data.bio || 'Sem bio.';
+        document.getElementById('repos').textContent = data.public_repos;
+        document.getElementById('followers').textContent = data.followers;
+        document.getElementById('following').textContent = data.following;
+        document.getElementById('gists').textContent = data.public_gists;
+        document.getElementById('profileLink').href = data.html_url;
+        
+        const links = [];
+        if (data.location) links.push(`📍 ${data.location}`);
+        if (data.blog) links.push(`🌐 ${data.blog}`);
+        if (data.company) links.push(`🏢 ${data.company}`);
+        if (data.twitter_username) links.push(`🐦 @${data.twitter_username}`);
+        document.getElementById('links').innerHTML = links.map(l => `<div class="link-item">${l}</div>`).join('');
+        
+        card.style.display = 'block';
+      } catch (err) {
+        document.getElementById('errorMsg').textContent = err.message;
+        errorEl.style.display = 'block';
+      } finally {
+        loading.style.display = 'none';
+      }
+    }
+
+    // Buscar perfil inicial
+    buscarPerfil();
+  </script>
+</body>
+</html>
