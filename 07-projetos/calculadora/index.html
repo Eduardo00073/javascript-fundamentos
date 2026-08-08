@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora JavaScript</title>
+  <style>
+    body { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #222; font-family: Arial; }
+    .calc { background: #333; border-radius: 15px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    #display { width: 100%; height: 60px; background: #1a1a2e; color: #0ff; font-size: 28px; text-align: right; border: none; border-radius: 8px; padding: 0 15px; margin-bottom: 15px; box-sizing: border-box; }
+    .buttons { display: grid; grid-template-columns: repeat(4, 65px); gap: 8px; }
+    .buttons button { height: 55px; border: none; border-radius: 8px; font-size: 20px; cursor: pointer; font-weight: bold; }
+    .num { background: #444; color: white; }
+    .num:hover { background: #555; }
+    .op { background: #F7DF1E; color: #222; }
+    .op:hover { background: #e6ce1a; }
+    .eq { background: #4CAF50; color: white; }
+    .clear { background: #f44336; color: white; }
+  </style>
+</head>
+<body>
+  <div class="calc">
+    <input type="text" id="display" readonly value="0">
+    <div class="buttons">
+      <button class="clear" onclick="limpar()">C</button>
+      <button class="op" onclick="adicionar('(')">(</button>
+      <button class="op" onclick="adicionar(')')">)</button>
+      <button class="op" onclick="adicionar('/')">÷</button>
+      <button class="num" onclick="adicionar('7')">7</button>
+      <button class="num" onclick="adicionar('8')">8</button>
+      <button class="num" onclick="adicionar('9')">9</button>
+      <button class="op" onclick="adicionar('*')">×</button>
+      <button class="num" onclick="adicionar('4')">4</button>
+      <button class="num" onclick="adicionar('5')">5</button>
+      <button class="num" onclick="adicionar('6')">6</button>
+      <button class="op" onclick="adicionar('-')">−</button>
+      <button class="num" onclick="adicionar('1')">1</button>
+      <button class="num" onclick="adicionar('2')">2</button>
+      <button class="num" onclick="adicionar('3')">3</button>
+      <button class="op" onclick="adicionar('+')">+</button>
+      <button class="num" onclick="adicionar('0')" style="grid-column:span 2;">0</button>
+      <button class="num" onclick="adicionar('.')">.</button>
+      <button class="eq" onclick="calcular()">=</button>
+    </div>
+  </div>
+  <script>
+    let expressao = '';
+    const display = document.getElementById('display');
+    function adicionar(v) { expressao += v; display.value = expressao; }
+    function limpar() { expressao = ''; display.value = '0'; }
+    function calcular() {
+      try { display.value = eval(expressao); expressao = display.value.toString(); }
+      catch { display.value = 'Erro'; expressao = ''; }
+    }
+  </script>
+</body>
+</html>

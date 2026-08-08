@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM e Eventos</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; }
+    button { padding: 10px 20px; margin: 5px; cursor: pointer; border: none; border-radius: 5px; color: white; font-size: 16px; }
+    .btn-add { background: #4CAF50; }
+    .btn-clear { background: #f44336; }
+    .btn-color { background: #2196F3; }
+    #resultado { margin-top: 20px; padding: 20px; background: #f5f5f5; border-radius: 8px; min-height: 50px; transition: background-color 0.3s; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 8px; margin: 4px 0; background: white; border-radius: 4px; border-left: 4px solid #4CAF50; }
+  </style>
+</head>
+<body>
+  <h1>Manipulação do DOM</h1>
+  
+  <input type="text" id="inputItem" placeholder="Digite um item..." />
+  <button class="btn-add" id="btnAdd">Adicionar</button>
+  <button class="btn-clear" id="btnClear">Limpar</button>
+  <button class="btn-color" id="btnColor">Mudar Cor</button>
+
+  <div id="resultado">
+    <ul id="lista"></ul>
+  </div>
+
+  <script>
+    const input = document.getElementById('inputItem');
+    const lista = document.getElementById('lista');
+    const resultado = document.getElementById('resultado');
+
+    document.getElementById('btnAdd').addEventListener('click', () => {
+      if (input.value.trim()) {
+        const li = document.createElement('li');
+        li.textContent = input.value;
+        lista.appendChild(li);
+        input.value = '';
+        input.focus();
+      }
+    });
+
+    document.getElementById('btnClear').addEventListener('click', () => {
+      lista.innerHTML = '';
+    });
+
+    document.getElementById('btnColor').addEventListener('click', () => {
+      const cores = ['#e3f2fd', '#fce4ec', '#e8f5e9', '#fff3e0', '#f3e5f5'];
+      const cor = cores[Math.floor(Math.random() * cores.length)];
+      resultado.style.backgroundColor = cor;
+    });
+
+    input.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') document.getElementById('btnAdd').click();
+    });
+  </script>
+</body>
+</html>
