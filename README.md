@@ -46,3 +46,15 @@ Material didático completo de **JavaScript** puro (Vanilla JS), organizado em m
 ---
 
 <p align="center"><i>Material didático desenvolvido como Professor de Programação, Informática e Robótica.</i></p>
+
+---
+
+## ⭐ Gostou do projeto?
+
+Se este material te ajudou, deixe uma estrela — isso ajuda outros estudantes a encontrarem o repositório.
+
+### 🔗 Outros projetos relacionados
+
+🌐 [HTML/CSS Fundamentos](https://github.com/Eduardo00073/html-css-fundamentos) — fundamentos de HTML5 e CSS3 moderno.
+
+🔷 [TypeScript Estudos](https://github.com/Eduardo00073/typescript-estudos) — fundamentos e conceitos avançados de TypeScript.
